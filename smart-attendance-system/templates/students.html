@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Registered Students{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Registered Students</h2>
+  {% if students %}
+  <table class="table">
+    <thead><tr><th>#</th><th>Name</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ s }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('delete_student', name=s) }}"
+                onsubmit="return confirm('Remove {{ s }}?');">
+            <button type="submit" class="btn-danger">Remove</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No students registered yet. <a href="{{ url_for('register') }}">Register one now</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

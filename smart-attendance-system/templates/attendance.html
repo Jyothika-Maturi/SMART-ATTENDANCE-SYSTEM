@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Mark Attendance{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Mark Attendance</h2>
+  <p class="muted">Click below to open the webcam. Look directly at the camera — attendance is marked automatically once a registered face is recognized.</p>
+  <form method="POST">
+    <button type="submit">Open Camera & Recognize</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Home - Smart Attendance System{% endblock %}
+{% block content %}
+<div class="hero">
+  <h1>Smart Attendance System</h1>
+  <p>Face-recognition based attendance tracking. Register students once, then mark attendance instantly using a webcam.</p>
+
+  <div class="stat-card">
+    <span class="stat-number">{{ student_count }}</span>
+    <span class="stat-label">Registered Students</span>
+  </div>
+
+  <div class="action-grid">
+    <a class="action-card" href="{{ url_for('register') }}">
+      <h3>➕ Register Student</h3>
+      <p>Capture face samples for a new student.</p>
+    </a>
+    <a class="action-card" href="{{ url_for('attendance') }}">
+      <h3>✅ Mark Attendance</h3>
+      <p>Open webcam and recognize present students.</p>
+    </a>
+    <a class="action-card" href="{{ url_for('dashboard') }}">
+      <h3>📊 View Dashboard</h3>
+      <p>See attendance records by date.</p>
+    </a>
+    <a class="action-card" href="{{ url_for('students') }}">
+      <h3>👥 Manage Students</h3>
+      <p>View or remove registered students.</p>
+    </a>
+  </div>
+</div>
+{% endblock %}

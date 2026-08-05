@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Attendance Dashboard</h2>
+
+  <form method="GET" class="filter-row">
+    <label for="date">View date:</label>
+    <select name="date" id="date" onchange="this.form.submit()">
+      {% for d in available_dates %}
+        <option value="{{ d }}" {% if d == selected_date %}selected{% endif %}>{{ d }}</option>
+      {% endfor %}
+      {% if selected_date not in available_dates %}
+        <option value="{{ selected_date }}" selected>{{ selected_date }} (no records)</option>
+      {% endif %}
+    </select>
+  </form>
+
+  <p class="muted">{{ records|length }} of {{ students|length }} registered students present on {{ selected_date }}.</p>
+
+  <table class="table">
+    <thead>
+      <tr><th>#</th><th>Name</th><th>Date</th><th>Time</th></tr>
+    </thead>
+    <tbody>
+      {% for row in records %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ row["Name"] }}</td>
+        <td>{{ row["Date"] }}</td>
+        <td>{{ row["Time"] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4" class="muted">No attendance records for this date yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
